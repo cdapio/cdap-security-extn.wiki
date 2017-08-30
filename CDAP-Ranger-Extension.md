@@ -1,10 +1,105 @@
 # Introduction
 Apache Ranger is centralized security framework used to manage authorization privileges. [Read more](http://ranger.apache.org/)
+
 # Architecture
 CDAP Ranger extension consists of three major components: 
-1. CDAP Ranger Loookup:
-2. CDAP Ranger Binding:
-3. CDAP Ranger Service Definition:
+
+1. CDAP Ranger Loookup: Enables Ranger to lookup CDAP entities.
+2. CDAP Ranger Binding: Enabled CDAP to use privileges in Ranger for enforcement.
+3. CDAP Ranger Service Definition: Defines CDAP as a service and it's resources in Ranger.
+
 ![](https://wiki.cask.co/download/attachments/4364579/image2017-7-10%2016%3A30%3A41.png?version=1&modificationDate=1499729441000&api=v2)
+
 # Installation
-# Usage
+Before enabling CDAP Authorization please read the following [document](https://docs.cask.co/cdap/current/en/admin-manual/security/authorization.html#admin-authorization).
+
+### Installing CDAP Lookup in Ranger
+1. Create a new folder called `cdap` under your Ranger plugins directory (Typically on Ambari clusters it is: `/usr/hdp/current/ranger-admin/ews/webapp/WEB-INF/classes/ranger-plugins`)
+
+> mkdir cdap
+
+> cd cdap
+
+2. Move the CDAP Ranger Lookup jar to the cdap plugin directory created above.
+
+> mv <path-to-jar>/cdap-ranger-lookup-0.1.0-SNAPSHOT-jar-with-dependencies.jar ./
+
+3. Change permission to the cdap plugin directory
+
+> chown -R ranger:ranger cdap/
+
+4. Restart Ranger service.
+
+### Adding CDAP as a service in Ranger
+
+1. You can use the `[ranger-servicedef-cdap.json](link)` to add CDAP as a service in Ranger
+
+> curl -u ranger-admin-user:ranger-admin-password -X POST -H "Accept: application/json" -H "Content-Type: application/json" -d @ranger-servicedef-cdap.json http://rangerhost:rangerport/service/plugins/definitions
+
+2. Now go to the Ranger Admin UI and click on the + button for CDAP service. 
+
+![](http://i.imgur.com/KKRBRbm.png)
+
+3. Fill in the details of your CDAP instance.
+
+| Configuration                 | Definition                                  | Example                |
+| ----------------------------- | ------------------------------------------- | ---------------------- |
+| Service Name                  | Name of this service                        | cdapdev                |
+| Username                      | Username to use to connect to cdap instance | username               |
+| Password                      | Password for the above user                 | password               |
+| Instance URL                  | CDAP instance URL                           | mycdaphost:router-port |
+| **Add New Configuration**     |                                             |                        |
+| policy.download.auth.users    | User allowed to download policies           | cdap                   |
+| policy.grantrevoke.auth.users | User allowed to grant/revoke                | cdap                   |
+
+![](http://i.imgur.com/QseFbxu.png)
+
+4. Click on **Test Connection** button to test that Ranger can successfully establish connection with CDAP.
+
+![](http://i.imgur.com/xxdGGGD.png)
+
+5. Now click on **Add** button this will add the CDAP service in Ranger.
+
+6. Once the CDAP service is added in Ranger you will see that Ranger creates some default wildcard policies without any users/groups assigned to it.
+
+![](http://i.imgur.com/wBum4vb.png)
+
+As mentioned earlier if you want Ranger to be able to lookup CDAP entities you will need to give the connecting user specified during service definition ANY (READ, WRITE, EXECUTE or ADMIN) privilege on all entities. You can just go ahead and add that user with some permission to the above existing policies. Note: This is an optional step. You can still use CDAP Ranger Extension without granting the above connecting user ANY privilege on all the resource although you will not be able to use lookup feature in Ranger and will have to manually type complete entity names.
+
+![](http://i.imgur.com/4GHJP1z.png)
+
+### Installing CDAP Authorization Binding for Enforcement
+
+1. Put the Ranger CDAP configuration xml files under some path which is accessible to `cdap` user. For example:
+
+> mkdir /usr/local/ranger-cdap-conf
+
+2. Put the following three files in this directory
+- ranger-cdap-audit.xml  
+- ranger-cdap-security.xml  
+- ranger-policymgr-ssl.xml
+
+You can download a CDAP specific sample here. You might need to modify these configuration files according to your environment but the default will work fine in most cases.
+
+3. Edit the `ranger-cdap-security.xml` file
+- ranger.plugin.cdap.policy.rest.url: http://rangerhostname:rangerport
+- ranger.plugin.cdap.service.name: This service name should match the service name given during the service creation earlier. For this guide it is `cdapdev`.
+
+4. Give `cdap` user permission on the above created directory and configuration files
+
+> chown -R cdap:cdap /usr/local/ranger-cdap-conf/
+
+5. Move the CDAP Ranger Binding jar to correct directory (if needed) and give cdap permissions on it
+
+> mv <path-to-jar>/cdap-ranger-binding-0.1.0.jar /opt/cdap/master/ext/security/
+
+> chown cdap:cdap cdap-ranger-binding-0.1.0.jar
+
+6. Edit the CDAP configuration in Ambari Admin UI and add the following in the custom cdap-site.xml section
+
+```
+security.authorization.enabled=true
+security.authorization.extension.extra.classpath=/usr/local/ranger-cdap-conf
+security.authorization.extension.jar.path=/opt/cdap/master/ext/security/cdap-ranger-binding-0.1.0.jar
+```
+7. Save and Restart CDAP.
