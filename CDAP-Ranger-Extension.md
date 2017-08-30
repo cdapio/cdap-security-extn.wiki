@@ -36,9 +36,9 @@ Optionally, you can download pre-built extension jars from [maven central](https
 
 2. Move the CDAP Ranger Lookup jar to the cdap plugin directory created above.
 
-> mv <path-to-jar>/cdap-ranger-lookup-0.1.0-SNAPSHOT-jar-with-dependencies.jar ./
+> mv path-to-jar/cdap-ranger-lookup-<version>-jar-with-dependencies.jar ./
 
-3. Change permission to the cdap plugin directory
+3. Change permission to the cdap plugin directory (if required)
 
 > chown -R ranger:ranger cdap/
 
