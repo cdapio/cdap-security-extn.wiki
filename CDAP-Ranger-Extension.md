@@ -42,11 +42,11 @@ Optionally, you can download pre-built extension jars from [maven central](https
 
 > chown -R ranger:ranger cdap/
 
-4. Restart Ranger service.
+4. Restart Ranger service
 
 ### Adding CDAP as a service in Ranger
 
-1. You can use the `[ranger-servicedef-cdap.json](link)` to add CDAP as a service in Ranger
+1. You can use the `[ranger-servicedef-cdap.json](https://github.com/caskdata/cdap-security-extn/blob/develop/cdap-ranger/cdap-ranger-lookup/src/main/resources/ranger-servicedef-cdap.json)` to add CDAP as a service in Ranger
 
 > curl -u ranger-admin-user:ranger-admin-password -X POST -H "Accept: application/json" -H "Content-Type: application/json" -d @ranger-servicedef-cdap.json http://rangerhost:rangerport/service/plugins/definitions
 
@@ -66,13 +66,15 @@ Optionally, you can download pre-built extension jars from [maven central](https
 | policy.download.auth.users    | User allowed to download policies           | cdap                   |
 | policy.grantrevoke.auth.users | User allowed to grant/revoke                | cdap                   |
 
+*Note: CDAP username and password is only needed if you want lookup of (auto completion of entity names) CDAP entities in Ranger Admin UI. This user must have authorization for the entities to be able to look it up. Please see documentation below to add these privileges. Although, it is not necessary for this user to have authorization on all entities. In this case you will not be able to use auto completion of entity names in Ranger Admin UI and will have to type complete entity names.*
+
 ![](http://i.imgur.com/QseFbxu.png)
 
 4. Click on **Test Connection** button to test that Ranger can successfully establish connection with CDAP.
 
 ![](http://i.imgur.com/xxdGGGD.png)
 
-5. Now click on **Add** button this will add the CDAP service in Ranger.
+5. Now click on **Add** button, this will add the CDAP service in Ranger.
 
 6. Once the CDAP service is added in Ranger you will see that Ranger creates some default wildcard policies without any users/groups assigned to it.
 
