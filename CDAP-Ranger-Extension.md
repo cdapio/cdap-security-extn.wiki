@@ -5,20 +5,34 @@ Apache Ranger is centralized security framework used to manage authorization pri
 CDAP Ranger extension consists of three major components: 
 
 1. CDAP Ranger Loookup: Enables Ranger to lookup CDAP entities.
-2. CDAP Ranger Binding: Enabled CDAP to use privileges in Ranger for enforcement.
+2. CDAP Ranger Binding: Enables CDAP to use privileges in Ranger for enforcement.
 3. CDAP Ranger Service Definition: Defines CDAP as a service and it's resources in Ranger.
 
 ![](https://wiki.cask.co/download/attachments/4364579/image2017-7-10%2016%3A30%3A41.png?version=1&modificationDate=1499729441000&api=v2)
 
 # Installation
-Before enabling CDAP Authorization please read the following [document](https://docs.cask.co/cdap/current/en/admin-manual/security/authorization.html#admin-authorization).
+Before enabling CDAP Authorization please read the following [documentation](https://docs.cask.co/cdap/current/en/admin-manual/security/authorization.html#admin-authorization).
+
+
+### Building Ranger Extension
+CDAP Ranger extension can be built from source code by running the following command:
+
+> mvn clean package
+
+To build without running unit tests
+
+> mvn clean package -DskipTests
+
+Optionally, you can download pre-built extension jars from [maven central](https://search.maven.org/#search%7Cga%7C1%7Ccdap%20ranger).
 
 ### Installing CDAP Lookup in Ranger
-1. Create a new folder called `cdap` under your Ranger plugins directory (Typically on Ambari clusters it is: `/usr/hdp/current/ranger-admin/ews/webapp/WEB-INF/classes/ranger-plugins`)
+1. Create a new folder called `cdap` under your Ranger plugins directory. Typically on Ambari clusters it is:
+*/usr/hdp/current/ranger-admin/ews/webapp/WEB-INF/classes/ranger-plugins*
 
 > mkdir cdap
 
 > cd cdap
+
 
 2. Move the CDAP Ranger Lookup jar to the cdap plugin directory created above.
 
