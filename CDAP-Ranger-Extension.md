@@ -98,8 +98,11 @@ Optionally, you can download pre-built extension jars from [maven central](https
 You can download a CDAP specific sample here. You might need to modify these configuration files according to your environment but the default will work fine in most cases.
 
 3. Edit the `ranger-cdap-security.xml` file
-- ranger.plugin.cdap.policy.rest.url: http://rangerhostname:rangerport
-- ranger.plugin.cdap.service.name: This service name should match the service name given during the service creation earlier. For this guide it is `cdapdev`.
+
+| Configuration                      | Definition                                     | Example     |
+| ---------------------------------- | ---------------------------------------------- | ----------- |
+| ranger.plugin.cdap.policy.rest.url | Name of this service                           | http://rangerhost:port     |
+| ranger.plugin.cdap.service.name    | Service name given in Ranger while adding CDAP | cdapdev    |
 
 4. Give `cdap` user permission on the above created directory and configuration files
 
