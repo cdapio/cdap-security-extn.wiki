@@ -46,7 +46,7 @@ Optionally, you can download pre-built extension jars from [maven central](https
 
 ### Adding CDAP as a service in Ranger
 
-1. You can use the `[ranger-servicedef-cdap.json](https://github.com/caskdata/cdap-security-extn/blob/develop/cdap-ranger/cdap-ranger-lookup/src/main/resources/ranger-servicedef-cdap.json)` to add CDAP as a service in Ranger
+1. You can use the *[ranger-servicedef-cdap.json](https://github.com/caskdata/cdap-security-extn/blob/develop/cdap-ranger/cdap-ranger-lookup/src/main/resources/ranger-servicedef-cdap.json)* to add CDAP as a service in Ranger
 
 > curl -u ranger-admin-user:ranger-admin-password -X POST -H "Accept: application/json" -H "Content-Type: application/json" -d @ranger-servicedef-cdap.json http://rangerhost:rangerport/service/plugins/definitions
 
@@ -66,7 +66,7 @@ Optionally, you can download pre-built extension jars from [maven central](https
 | policy.download.auth.users    | User allowed to download policies           | cdap                   |
 | policy.grantrevoke.auth.users | User allowed to grant/revoke                | cdap                   |
 
-*Note: CDAP username and password is only needed if you want lookup of (auto completion of entity names) CDAP entities in Ranger Admin UI. This user must have authorization for the entities to be able to look it up. Please see documentation below to add these privileges. Although, it is not necessary for this user to have authorization on all entities. In this case you will not be able to use auto completion of entity names in Ranger Admin UI and will have to type complete entity names.*
+*Note: CDAP username and password is only needed if you want lookup of (auto completion of entity names) CDAP entities in Ranger Admin UI. This user must have authorization for the entities to be able to look it up. Please see documentation below on how to add these privileges. Although, it is not necessary for this user to have authorization on all entities. In this case you will not be able to use auto completion of entity names in Ranger Admin UI and will have to type complete entity names.*
 
 ![](http://i.imgur.com/QseFbxu.png)
 
@@ -80,7 +80,7 @@ Optionally, you can download pre-built extension jars from [maven central](https
 
 ![](http://i.imgur.com/wBum4vb.png)
 
-As mentioned earlier if you want Ranger to be able to lookup CDAP entities you will need to give the connecting user specified during service definition ANY (READ, WRITE, EXECUTE or ADMIN) privilege on all entities. You can just go ahead and add that user with some permission to the above existing policies. Note: This is an optional step. You can still use CDAP Ranger Extension without granting the above connecting user ANY privilege on all the resource although you will not be able to use lookup feature in Ranger and will have to manually type complete entity names.
+*Optional: As mentioned earlier if you want Ranger to be able to lookup CDAP entities you will need to give the connecting user specified during service definition ANY (READ, WRITE, EXECUTE or ADMIN) privilege on all entities. You can just go ahead and add that user with some permission to the above existing policies. Note: This is an optional step. You can still use CDAP Ranger Extension without granting the above connecting user ANY privilege on all the resource although you will not be able to use lookup feature in Ranger and will have to manually type complete entity names.*
 
 ![](http://i.imgur.com/4GHJP1z.png)
 
