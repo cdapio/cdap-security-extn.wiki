@@ -90,8 +90,8 @@ Optionally, you can download pre-built extension jars from [maven central](https
 
 > mkdir /usr/local/ranger-cdap-conf
 
-2. Put the following three files in this directory
-- ranger-cdap-audit.xml  
+2. Put the following [three files](https://github.com/caskdata/cdap-security-extn/tree/38a974e56912ffc4e06aecaa3aaf9bbc7bc53682/cdap-ranger/cdap-ranger-binding/conf) in this directory
+- ranger-cdap-audit.xml
 - ranger-cdap-security.xml  
 - ranger-policymgr-ssl.xml
 
