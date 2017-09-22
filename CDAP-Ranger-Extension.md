@@ -122,3 +122,10 @@ security.authorization.extension.extra.classpath=/usr/local/ranger-cdap-conf
 security.authorization.extension.jar.path=/opt/cdap/master/ext/security/cdap-ranger-binding-0.1.0.jar
 ```
 7. Save and Restart CDAP.
+
+# Policy Management
+CDAP Policies can be managed in Ranger just like other service policies. Please read the [Ranger documentation](https://cwiki.apache.org/confluence/display/RANGER/Apache+Ranger+0.5+-+User+Guide) on Policy management to learn more. 
+
+CDAP Ranger Plugin allows to grant policies on mid-level entities in CDAP entity hierarchy by specifying `*` for lower level and marking them as `exclude`. For example the below screenshot shows the policy on `namespace:default`. Notice that the value for `application` and `program` are `*` and they are marked as `exclude`.
+
+![](https://i.imgur.com/dSM0ie0.png)
